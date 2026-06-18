@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Question Paper Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📄 AI Question Paper Generator</h1>
+
+    <form action="/generate"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <label><b>College Name</b></label><br>
+        <input type="text"
+               name="college_name"
+               placeholder="Enter College Name"
+               required>
+
+        <br><br>
+
+        <label><b>Department</b></label><br>
+        <input type="text"
+               name="department"
+               placeholder="Enter Department Name"
+               required>
+
+        <br><br>
+
+        <label><b>Subject Name</b></label><br>
+        <input type="text"
+               name="subject_name"
+               placeholder="Enter Subject Name"
+               required>
+
+        <br><br>
+
+        <label><b>Faculty Name</b></label><br>
+        <input type="text"
+               name="faculty_name"
+               placeholder="Enter Faculty Name">
+
+        <br><br>
+
+        <label><b>Exam Type</b></label><br>
+        <select name="exam_type">
+            <option value="Mid-1">Mid-1</option>
+            <option value="Mid-2">Mid-2</option>
+            <option value="Semester">Semester</option>
+            <option value="Supplementary">Supplementary</option>
+        </select>
+
+        <br><br>
+
+        <label><b>Duration</b></label><br>
+        <input type="text"
+               name="duration"
+               value="3 Hours"
+               required>
+
+        <br><br>
+
+        <label><b>Maximum Marks</b></label><br>
+        <input type="number"
+               name="marks"
+               value="60"
+               required>
+
+        <br><br>
+
+        <label><b>Difficulty Level</b></label><br>
+        <select name="difficulty">
+            <option value="Easy">Easy</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
+
+        <br><br>
+
+        <label><b>College Logo</b></label><br>
+        <input type="file"
+               name="logo"
+               accept=".png,.jpg,.jpeg">
+
+        <br><br>
+
+        <label><b>Upload Syllabus PDF</b></label><br>
+        <input type="file"
+               name="syllabus"
+               accept=".pdf"
+               required>
+
+        <br><br>
+
+        <label>
+            <input type="checkbox"
+                   name="answer_key">
+            Generate Answer Key
+        </label>
+
+        <br><br>
+
+        <button type="submit">
+            Generate Question Paper
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+document.querySelector("form").onsubmit = function () {
+
+    document.querySelector('button[type="submit"]').innerHTML =
+        "⏳ Generating Question Paper...";
+
+    document.querySelector('button[type="submit"]').disabled = true;
+};
+</script>
+<script>
+
+document.querySelector("form")
+.onsubmit=function(){
+
+document.querySelector(
+'button[type="submit"]'
+).innerHTML=
+"⏳ Generating Question Paper...";
+
+};
+
+</script>
+
+</body>
+</html>

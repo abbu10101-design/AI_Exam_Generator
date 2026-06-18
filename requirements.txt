@@ -1,0 +1,6 @@
+Flask
+PyPDF2
+groq
+fpdf2
+python-docx
+gunicorn
